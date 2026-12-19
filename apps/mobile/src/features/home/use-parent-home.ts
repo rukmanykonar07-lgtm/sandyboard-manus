@@ -14,7 +14,6 @@ export function useParentHome() {
     enabled,
     queryFn: () => {
       if (demo) {
-        if (!__DEV__) throw new Error('The sample view is only available in development builds.');
         return createDemoHomeSnapshot();
       }
       if (!userId) throw new Error('Sign in to view the learners linked to your account.');

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react-native';
 import { AppText as Text } from '@/design/AppText';
 import { colors, radii } from '@/design/tokens';
+import { useSession } from '@/providers/SessionProvider';
 import { syllabusDemoClass, syllabusDemoDiaryScenarios } from '../syllabus/syllabus-demo-data';
 import { useDemoSalaryReceipts } from '../admin/salary-receipts-store';
 import gravitationCatalog from '../syllabus/catalogs/MH_SSC_Standard10_SciencePart1_Chapter01_Gravitation.json';
@@ -132,7 +133,12 @@ function parseTeacherNote(text: string): Draft {
 }
 
 export function TeacherTwoPageScreen() {
-  if (!__DEV__) return <Redirect href="/" />;
+  const { state } = useSession();
+  if (state.status !== 'demo') return <Redirect href="/" />;
+  return <TeacherTwoPageDemoContent />;
+}
+
+function TeacherTwoPageDemoContent() {
   const router = useRouter();
   const salaryReceipts = useDemoSalaryReceipts();
   const [salaryTeacher, setSalaryTeacher] = useState('Mira Shah');

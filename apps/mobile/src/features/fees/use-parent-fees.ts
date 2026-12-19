@@ -11,7 +11,6 @@ export function useParentFees(learnerId: string | null, demo: boolean) {
     enabled: demo || (!!userId && !!learnerId),
     queryFn: () => {
       if (demo) {
-        if (!__DEV__) throw new Error('Sample fee data is only available in development builds.');
         if (!learnerId) throw new Error('Choose a learner before viewing fee records.');
         return createDemoFeeLedger(learnerId);
       }

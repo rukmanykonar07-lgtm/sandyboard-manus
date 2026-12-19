@@ -108,7 +108,6 @@ export function SessionProvider({ children }: PropsWithChildren) {
   }, [queryClient, state.status]);
 
   const startDemo = useCallback(() => {
-    if (!__DEV__) return;
     queryClient.clear();
     setState({ status: 'demo' });
   }, [queryClient]);

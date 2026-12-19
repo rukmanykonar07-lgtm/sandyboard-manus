@@ -277,3 +277,11 @@ Latest recorded validation: mobile TypeScript and Deno worker type-check passed;
 - Made the sign-in `Show a demo` section visible in published builds with Parent, Teacher, and Admin demo buttons. Fictional/local-only boundaries are stated in the UI and README. `/admin` continues to reject signed-out sessions and shows the sample dashboard only after an explicit demo session; this is not production admin authorization.
 - Configured a clean static build (`npm ci`, Expo Web export to `apps/mobile/dist`), added `/manus-routes.json`, project architecture/requirements, and Manus logo metadata. The project’s Manus-managed Git main contains implementation commit `07798b018317fd2ce2c6ce009274418fc9e0eb7d`.
 - Validation: `npm run typecheck:mobile` passed; Expo Web export produced 14 static routes including `/` and `/admin`; demo strings were found in the production JS bundle; Preview `/` returned HTTP 200 and the route manifest was served as JSON. Private publication remains pending.
+
+
+## Follow-up — 2026-12-20 published demo and palette repair
+
+- Fixed production demo entry so Parent, Teacher, and Admin sample buttons open their respective portals; removed development-only fixture gates for Parent Home, Reports, and Fees; and limited Teacher access to explicit demo sessions while preserving a stable hook boundary. Admin remains demo-only.
+- Preview click-through passed for Parent Home, Reports, Fees, Teacher, and Admin. Fee and Admin dashboards visibly render the expected navy/blue/green/amber/red semantic colors; Teacher also shows its colored primary action and status treatments. Direct signed-out `/teacher` redirects to sign-in, while `/admin` shows the guarded setup screen. Parent/Teacher/Admin sample-data warnings remain visible.
+- Validation: rerun mobile TypeScript, Expo static web export, and `git diff --check` before the canonical checkpoint. Corrections are ready for checkpoint and private republish; implementation commit pending.
+- Pre-checkpoint checks completed: `npm run typecheck:mobile`, Expo web static export (14 routes), and `git diff --check` all passed. The corrective source and ledger are ready to checkpoint.

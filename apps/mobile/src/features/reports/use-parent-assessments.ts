@@ -12,7 +12,6 @@ export function useParentAssessments(learnerId: string | null, demo: boolean) {
     enabled: demo || (!!userId && !!learnerId),
     queryFn: () => {
       if (demo) {
-        if (!__DEV__) throw new Error('Sample assessments are only available in development builds.');
         return createDemoAssessments(new Date(), learnerId ?? undefined);
       }
       if (!learnerId) throw new Error('Select a linked learner to view their assessment report.');
