@@ -289,3 +289,8 @@ Latest recorded validation: mobile TypeScript and Deno worker type-check passed;
 
 - The Parent portal source uses the intended light palette, but the exported HTML did not declare a color scheme. A browser forced-dark mode or extension could therefore recolor light neutral surfaces while leaving saturated cards and the white tab bar unchanged. Added an Expo Router custom HTML document with `color-scheme: light`, `supported-color-schemes: light`, and CSS `color-scheme: only light`; preserved Expo-generated head/body nodes. The implementation is in commit `3edfeb4`.
 - Validation: mobile TypeScript and Expo static export passed; verified all three light-only declarations in `dist/index.html`. Preview click-through confirmed the document scheme is `light only` and the sample banner computes to its intended `#EEF0FA` background with readable navy title and muted copy. A third-party extension that forcibly overrides page styles may still need to be disabled in the browser.
+
+
+## Follow-up — 2026-12-20 rollback blank-page regression
+
+- The user reported that the published site became blank after the custom Expo Router HTML/color-scheme document was introduced. Reverting that document to restore the previous web shell; the light-mode hint is withdrawn until it can be implemented without risking app rendering.
