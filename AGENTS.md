@@ -198,3 +198,10 @@
 ## Follow-up — 2026-12-18 Admin dark palette audit
 
 - Admin uses graphite surfaces with teal brand actions, warm text, and semantic green/amber/rose states. Translucent RGB colors are theme-aware; the Syllabus heatmap legend matches the dark gradient. All Admin sections and main sub-tabs plus four 500px layouts were reviewed; see `docs/CHANGE-MAP.md` for the palette, screenshots and validation.
+
+## Follow-up — 2026-12-20 Expo web and Vercel setup
+
+- Prepared the existing Expo app for static web hosting. `apps/mobile/app.json` uses static web output and root `vercel.json` runs `npm ci` plus `expo export --platform web`, serving `apps/mobile/dist`. The TypeScript check and static export passed earlier in this task; 14 routes were exported, including `/` and `/admin`.
+- Pushed the actual app source to the existing public repository `https://github.com/rukmanykonar07-lgtm/sandyboard-manus` on `main` at merge commit `d15183e`, preserving its uploaded ZIP and prior history. No environment files were committed. Source/config commit: `d217c1d`.
+- Vercel linking is blocked: this team’s connected GitHub namespace is `ramakrishnakonar65-byte`, while the source repo belongs to `rukmanykonar07-lgtm`. Vercel rejected Git linking with `repo_no_access`; no deployment was created. Connect the latter GitHub account/repository to this Vercel team, then create/link the `sandyboard-manus` project from the repo root and verify the build. Existing project `sandyboard` is linked to a different repo and was not changed. See `docs/CHANGE-MAP.md`.
+- The `/admin` preview retains its production access guard and must not be described as a production-ready admin portal.
