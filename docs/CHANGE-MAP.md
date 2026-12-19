@@ -294,3 +294,12 @@ Latest recorded validation: mobile TypeScript and Deno worker type-check passed;
 ## Follow-up — 2026-12-20 rollback blank-page regression
 
 - The user reported that the published site became blank after the custom Expo Router HTML/color-scheme document was introduced. Reverting that document to restore the previous web shell; the light-mode hint is withdrawn until it can be implemented without risking app rendering.
+
+
+## Follow-up — 2026-12-20 Admin Overview redesign
+
+- Reframed the Overview around a compact daily snapshot, one divided four-metric surface, a Course Index and “Needs attention” queue, and a concise same-day timetable. Wider layouts place the index and queue side by side; narrower layouts bring the follow-up preview forward and stack the full panels. The timetable has a clear no-classes state and direct route. Removed duplicate faculty-roster and grade-level diary summaries from this page while preserving scope filters, action filters, navigation, accessibility labels, and existing sample workflows.
+- Added responsive Admin Overview styles and documented the hierarchy in `apps/mobile/DESIGN.md`. Updated the whole-app E2E demo-entry labels to match the current accessible Parent, Teacher, and Admin buttons; the sign-in UI and its labeled demo-only buttons were not changed.
+- Validation: `npm run typecheck:mobile` passed; Expo static export passed and produced 14 routes including `/admin`; `git diff --check` passed; all 9 tests in `e2e/whole-app-ux.spec.ts` passed against the static export, including class scoping, action filtering, 320px overflow, theme switching, and Admin workflows. The configured Expo development test server exceeded Node’s heap while starting, so Playwright reused a local server serving the successful static export instead.
+- Reviewed rendered light-mode captures at 1365×900 and 390×844, a dark-mode capture at 320×800, and scrolled 390px views of the Course Index and timetable. The document remained 320px wide at a 320px viewport, the theme control remained operable, the timetable link stayed above bottom navigation, and no browser page errors were recorded.
+- All Admin figures and actions remain fictional, local preview data. The explicit synthetic-data notice and signed-out Admin guard remain in place; no live Admin backend, school records, or database writes were added. Implementation commit: `06d5be6`.
