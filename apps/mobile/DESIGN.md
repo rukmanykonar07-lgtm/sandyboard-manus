@@ -97,6 +97,10 @@ The same standard → batch → subject structure carries across the overview an
 - Compact operational typography with clear status colors
 - One consistent course hierarchy across sections
 
+## Admin Overview
+
+Keep the Overview course-first and exception-led. Use one divided metric surface rather than competing tinted cards; place the Course Index beside the follow-up queue when the content column can support both, and stack the queue before the index on narrower screens. Keep the same-day timetable compact, with a useful empty state and a direct route to the full timetable. Avoid repeating the staff roster and grade-level diary breakdown already available in their dedicated workspaces.
+
 ## Colors
 
 The palette pairs inky blue with cool, pale green-gray paper; cobalt identifies the course index, while muted amber, green, and rose distinguish operational states.

@@ -5,7 +5,7 @@ test("parent child choice stays in sync across home, diary, reports, and fees", 
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open sample parent account" })
+    .getByRole("button", { name: "Open sample parent demo" })
     .click();
   await page
     .getByRole("button", {
@@ -33,14 +33,15 @@ test("admin starts with whole-centre data, scopes cleanly, and resets to all cla
 }) => {
   await page.setViewportSize({ width: 1365, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Open sample admin portal" }).click();
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
 
   await expect(
     page.getByText("Centre overview", { exact: true }).first(),
   ).toBeVisible();
   const overviewDashboard = page.getByTestId("admin-overview-dashboard");
   await expect(overviewDashboard).toBeVisible();
-  await expect(overviewDashboard.getByText("Action centre", { exact: true })).toBeVisible();
+  await expect(overviewDashboard.getByText("Needs attention", { exact: true })).toBeVisible();
+  await expect(overviewDashboard.getByText("Course index", { exact: true })).toBeVisible();
   await expect(overviewDashboard.getByText("Today’s classes", { exact: true })).toBeVisible();
   await expect(overviewDashboard.getByRole("button", { name: "View timetable" })).toBeVisible();
   await expect(overviewDashboard.getByText("6 overdue fee accounts", { exact: true })).toBeVisible();
@@ -104,12 +105,39 @@ test("admin starts with whole-centre data, scopes cleanly, and resets to all cla
   expect(mobileWidth.content).toBeLessThanOrEqual(mobileWidth.viewport);
 });
 
+test("admin Overview stacks at 320px without overflow and keeps the theme control operable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
+
+  const overview = page.getByTestId("admin-overview-dashboard");
+  await expect(overview.getByText("Needs attention", { exact: true })).toBeVisible();
+  await expect(overview.getByText("Course index", { exact: true })).toBeVisible();
+  await expect(overview.getByRole("button", { name: "View timetable" })).toBeVisible();
+
+  const widths = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+  }));
+  expect(widths.document).toBeLessThanOrEqual(widths.viewport);
+
+  const attentionPanel = await page.getByTestId("admin-attention-panel").boundingBox();
+  const courseIndexPanel = await page.getByTestId("admin-course-index-panel").boundingBox();
+  expect(attentionPanel?.width).toBeLessThanOrEqual(320);
+  expect(courseIndexPanel?.width).toBeLessThanOrEqual(320);
+
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.getByRole("button", { name: "Switch to light mode" })).toBeVisible();
+});
+
 test("admin sidebar expands on hover and every section opens", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1365, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Open sample admin portal" }).click();
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
 
   const rail = page.getByRole("button", { name: "Faculty", exact: true });
   await expect(rail).toBeVisible();
@@ -143,7 +171,7 @@ test("admin faculty, student and fee workspaces expose the requested details and
 }) => {
   await page.setViewportSize({ width: 1365, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Open sample admin portal" }).click();
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
 
   await page.getByRole("button", { name: "Faculty", exact: true }).click();
   await expect(
@@ -346,7 +374,7 @@ test("admin Students and Fees reflow without horizontal scrolling on a phone", a
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Open sample admin portal" }).click();
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
   await page
     .getByRole("button", { name: "Students", exact: true })
     .first()
@@ -401,7 +429,7 @@ test("admin faculty compensation, recipient search, and report filter dialogs ar
 }) => {
   await page.setViewportSize({ width: 1105, height: 536 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Open sample admin portal" }).click();
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
 
   await page.getByRole("button", { name: "Faculty", exact: true }).click();
   const directoryPanel = page.getByTestId("faculty-directory-panel");
@@ -547,7 +575,7 @@ test("admin faculty compensation, recipient search, and report filter dialogs ar
   ).toBeVisible();
 
   await page.goto("/");
-  await page.getByRole("button", { name: "Open sample teacher workspace" }).click();
+  await page.getByRole("button", { name: "Open sample teacher demo" }).click();
   await page.getByRole("button", { name: "Check-in" }).click();
   await expect(page.getByText("Salary issued", { exact: true })).toBeVisible();
   await expect(page.getByText("₹22,000", { exact: false })).toBeVisible();
@@ -560,7 +588,7 @@ test("teacher daily update and check-in controls complete their local preview jo
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open sample teacher workspace" })
+    .getByRole("button", { name: "Open sample teacher demo" })
     .click();
 
   await expect(
@@ -689,7 +717,7 @@ test("teacher daily update and check-in controls complete their local preview jo
 test("admin timetable add-class and diary submission layout actions work", async ({ page }) => {
   await page.setViewportSize({ width: 1365, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Open sample admin portal" }).click();
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
   await page.getByRole("button", { name: "Timetable", exact: true }).click();
   await expect(page.getByText("Week at a glance", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Add class · Preview", exact: true }).click();
