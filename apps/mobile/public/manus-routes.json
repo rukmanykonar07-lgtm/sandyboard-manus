@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "Sign in" },
+    { "path": "/home", "title": "Parent home" },
+    { "path": "/diary", "title": "Diary" },
+    { "path": "/reports", "title": "Reports" },
+    { "path": "/fees", "title": "Fees" },
+    { "path": "/teacher", "title": "Teacher workspace" },
+    { "path": "/teacher/syllabus", "title": "Teacher syllabus" },
+    { "path": "/admin", "title": "Admin demo" }
+  ]
+}
