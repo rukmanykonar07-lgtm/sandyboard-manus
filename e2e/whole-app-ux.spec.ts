@@ -513,6 +513,9 @@ test("admin faculty compensation, recipient search, and report filter dialogs ar
   const salaryPanelBottom = await salaryPanel.evaluate((el) =>
     el.getBoundingClientRect().bottom,
   );
+  await expect(
+    salaryPanel.getByRole("button", { name: /Pay salary now/ }),
+  ).toHaveCount(0);
   const salaryReceiptsPanel = page.getByTestId("salary-receipts-panel");
   expect(
     await salaryReceiptsPanel.evaluate((el) => el.getBoundingClientRect().bottom),
@@ -559,9 +562,6 @@ test("admin faculty compensation, recipient search, and report filter dialogs ar
   await salaryDialog.getByRole("button", { name: "Record payment & issue receipt" }).click();
   await expect(
     page.getByRole("button", { name: /Salary recorded for Mira Shah/ }),
-  ).toBeDisabled();
-  await expect(
-    page.getByRole("button", { name: "Salary paid in full for Mira Shah" }),
   ).toBeDisabled();
   await expect(page.getByText("Issued receipts", { exact: true })).toBeVisible();
   await expect(page.getByText(/₹10,000 paid of ₹32,000/)).toBeVisible();
