@@ -135,6 +135,27 @@ test("admin Overview stacks at 320px without overflow and keeps the theme contro
   await expect(page.getByRole("button", { name: "Switch to light mode" })).toBeVisible();
 });
 
+test("admin Overview Open follow-ups scrolls to Needs attention", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
+
+  const attentionPanel = page.getByTestId("admin-attention-panel");
+  const initialTop = await attentionPanel.evaluate((element) =>
+    element.getBoundingClientRect().top,
+  );
+  const openFollowups = page.getByRole("button", {
+    name: "Open follow-ups, 4 open items",
+  });
+  await expect(openFollowups).toBeVisible();
+  await openFollowups.click();
+  await expect(attentionPanel).toBeInViewport();
+  await expect.poll(() =>
+    attentionPanel.evaluate((element) => element.getBoundingClientRect().top),
+  ).toBeLessThan(initialTop - 120);
+  await expect(attentionPanel.getByText("Needs attention", { exact: true })).toBeVisible();
+});
+
 test("admin sidebar expands on hover and every section opens", async ({
   page,
 }) => {

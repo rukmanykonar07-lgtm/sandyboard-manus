@@ -14,6 +14,7 @@ export const adminOverviewStyles = StyleSheet.create({
   snapshotStatsStacked: { justifyContent: 'space-between', width: '100%' },
   snapshotStat: { borderLeftColor: '#4D4F83', borderLeftWidth: 1, gap: 3, minWidth: 112, paddingHorizontal: 16 },
   snapshotStatCompact: { backgroundColor: '#292B67', borderColor: '#484A82', borderRadius: 12, borderWidth: 1, flex: 1, minWidth: 0, paddingHorizontal: 12, paddingVertical: 10 },
+  snapshotFollowupAction: { alignItems: 'flex-start', backgroundColor: '#292B67', borderColor: '#484A82', borderRadius: 12, borderWidth: 1, flex: 1, justifyContent: 'center', minHeight: 64, paddingHorizontal: 12, paddingVertical: 9 },
   snapshotStatValue: { color: '#FFFFFF', fontFamily: 'Inter_400Regular', fontSize: 24, fontWeight: '400', letterSpacing: -0.5, lineHeight: 30, fontVariant: ['tabular-nums'] },
   snapshotStatLabel: { color: '#D9DAEC', fontSize: 11, fontWeight: '600', lineHeight: 16 },
   previewBanner: { backgroundColor: '#F1F0FF', borderColor: '#DDD9FF', borderRadius: 12, minHeight: 46, paddingHorizontal: 13, paddingVertical: 10 },
