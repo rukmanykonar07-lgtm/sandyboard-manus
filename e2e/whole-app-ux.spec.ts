@@ -40,6 +40,8 @@ test("admin starts with whole-centre data, scopes cleanly, and resets to all cla
   ).toBeVisible();
   const overviewDashboard = page.getByTestId("admin-overview-dashboard");
   await expect(overviewDashboard).toBeVisible();
+  await expect(overviewDashboard.getByTestId("admin-daily-pulse")).toContainText("92%");
+  await expect(page.getByTestId("admin-preview-banner")).toContainText("Synthetic sample data only");
   await expect(overviewDashboard.getByText("Needs attention", { exact: true })).toBeVisible();
   await expect(overviewDashboard.getByText("Course index", { exact: true })).toBeVisible();
   await expect(overviewDashboard.getByText("Today’s classes", { exact: true })).toBeVisible();
@@ -114,6 +116,7 @@ test("admin Overview stacks at 320px without overflow and keeps the theme contro
 
   const overview = page.getByTestId("admin-overview-dashboard");
   await expect(overview.getByText("Needs attention", { exact: true })).toBeVisible();
+  await expect(overview.getByTestId("admin-daily-pulse")).toContainText("92%");
   await expect(overview.getByText("Course index", { exact: true })).toBeVisible();
   await expect(overview.getByRole("button", { name: "View timetable" })).toBeVisible();
 

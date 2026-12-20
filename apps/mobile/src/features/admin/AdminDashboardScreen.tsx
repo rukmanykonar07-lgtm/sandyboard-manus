@@ -239,6 +239,7 @@ export function OverviewDashboard({ metrics, rows, requests, feeReports, showDia
   onOpenSection: (section: AdminSection, standard?: string, batch?: string) => void;
 }) {
   const { width } = useWindowDimensions();
+  const adminTheme = useContext(AdminThemeContext);
   const splitLayout = wide && width >= 1280;
   const compactMetrics = width < 1160;
   const courseTableWide = width >= 1440;
@@ -270,7 +271,6 @@ export function OverviewDashboard({ metrics, rows, requests, feeReports, showDia
     accessibilityLabel: string;
   }> = [
     { section: 'Faculty', label: 'Faculty present', value: metrics.faculty, detail: metrics.facultyNote, Icon: UsersRound, iconColor: '#244E82', accessibilityLabel: `Faculty present ${metrics.faculty}. ${metrics.facultyNote}` },
-    { section: 'Students', label: 'Student attendance', value: metrics.attendance, detail: metrics.students, Icon: GraduationCap, iconColor: '#21684F', meter: attendedRate, accessibilityLabel: `Student attendance ${metrics.attendance}. ${metrics.students}` },
     { section: 'Diary', label: 'Diary submissions', value: metrics.diaries, detail: metrics.diaryNote, Icon: BookOpenCheck, iconColor: '#8B601A', meter: submittedRate, accessibilityLabel: `Diary submissions ${metrics.diaries}. ${metrics.diaryNote}` },
     { section: 'Fees', label: 'Fees outstanding', value: metrics.fees, detail: metrics.feeNote, Icon: CircleDollarSign, iconColor: '#9B4B43', accessibilityLabel: `Fees due ${metrics.fees}. ${metrics.feeNote}` },
   ];
@@ -306,11 +306,13 @@ export function OverviewDashboard({ metrics, rows, requests, feeReports, showDia
       const ActionIcon = item.icon;
       const toneStyle = item.tone === 'amber' ? styles.overviewActionIconAmber : item.tone === 'rose' ? styles.overviewActionIconRose : styles.overviewActionIconBlue;
       const iconColor = item.tone === 'amber' ? '#835712' : item.tone === 'rose' ? '#9B4B43' : '#244E82';
-      return <Pressable key={item.key} accessibilityRole="button" accessibilityLabel={item.label} onPress={() => onOpenSection(item.section)} style={[styles.overviewActionRow, overviewUi.actionRow]}>
-        <View style={[styles.overviewActionIcon, toneStyle]}><ActionIcon size={16} color={iconColor}/></View>
+      const toneBackground = item.tone === 'amber' ? '#FAF0DA' : item.tone === 'rose' ? '#F8E9E6' : '#EFF4FF';
+      const actionTone = item.tone === 'amber' ? overviewUi.actionRowAmber : item.tone === 'rose' ? overviewUi.actionRowRose : overviewUi.actionRowBlue;
+      return <Pressable key={item.key} accessibilityRole="button" accessibilityLabel={`Demo only. ${item.label}`} accessibilityHint="Opens a sample workspace. No records or messages are sent." onPress={() => onOpenSection(item.section)} style={({ pressed }) => [styles.overviewActionRow, overviewUi.actionRow, actionTone, adminTheme === 'dark' ? { backgroundColor: themeColor(item.tone === 'amber' ? '#FFF8E9' : item.tone === 'rose' ? '#FBF2F0' : '#F2F6FC', 'backgroundColor', adminTheme) as string, borderColor: themeColor(item.tone === 'amber' ? '#E8D6AE' : item.tone === 'rose' ? '#EBD6D1' : '#D6E2EE', 'borderColor', adminTheme) as string } : null, { opacity: pressed ? 0.84 : 1 }]}>
+        <View style={[styles.overviewActionIcon, toneStyle, adminTheme === 'dark' ? { backgroundColor: themeColor(toneBackground, 'backgroundColor', adminTheme) as string } : null]}><ActionIcon size={16} color={themeColor(iconColor, 'color', adminTheme) as string}/></View>
         <View style={[styles.overviewActionCopy, overviewUi.actionCopy]}>
-          <Text style={[styles.overviewActionTitle, overviewUi.actionTitle]}>{item.title}</Text>
-          <Text style={[styles.overviewActionDetail, overviewUi.actionDetail]}>{item.detail}</Text>
+          <Text style={[styles.overviewActionTitle, overviewUi.actionTitle, adminTheme === 'dark' ? { color: DARK_PALETTE.text } : null]}>{item.title}</Text>
+          <Text style={[styles.overviewActionDetail, overviewUi.actionDetail, adminTheme === 'dark' ? { color: DARK_PALETTE.textSecondary } : null]}>{item.detail}</Text>
         </View>
         <ChevronRight size={16} color="#50657A"/>
       </Pressable>;
@@ -352,11 +354,20 @@ export function OverviewDashboard({ metrics, rows, requests, feeReports, showDia
   </View>;
 
   return <View testID="admin-overview-dashboard" style={[styles.overviewDashboard, overviewUi.dashboard]}>
-    <View style={[overviewUi.snapshot, width < 620 ? overviewUi.snapshotStacked : null]}>
-      <View style={overviewUi.snapshotCopy}>
-        <Text accessibilityRole="header" style={overviewUi.snapshotEyebrow}>Daily snapshot · {dateLabel}</Text>
-        <Text style={overviewUi.snapshotDescription}>{metrics.facultyTotal} faculty · {metrics.learnersTotal} students in the selected scope</Text>
-      </View>
+    <View testID="admin-daily-pulse" style={[overviewUi.snapshot, { backgroundColor: adminTheme === 'dark' ? DARK_PALETTE.brandSurface : '#10233A', borderColor: adminTheme === 'dark' ? DARK_PALETTE.brandBorder : '#1E3B57' }, width < 620 ? overviewUi.snapshotStacked : null]}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Demo only. Student attendance ${metrics.attendance}. ${metrics.students}`} accessibilityHint="Opens the sample Students workspace. Nothing is saved." onPress={() => onOpenSection('Students')} style={({ pressed }) => [overviewUi.pulseLead, { opacity: pressed ? 0.86 : 1 }]}>
+        <View style={overviewUi.pulseRingWrap} accessible={false}>
+          <Svg width={78} height={78} viewBox="0 0 72 72" accessible={false}>
+            <Circle cx="36" cy="36" r="29" fill="none" stroke={adminTheme === 'dark' ? '#3A514A' : '#38546A'} strokeWidth="7" />
+            <Circle cx="36" cy="36" r="29" fill="none" stroke="#8ED7C7" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 29} ${2 * Math.PI * 29}`} strokeDashoffset={2 * Math.PI * 29 * (1 - attendedRate / 100)} transform="rotate(-90 36 36)" />
+          </Svg>
+        </View>
+        <View style={overviewUi.snapshotCopy}>
+          <Text accessibilityRole="header" style={overviewUi.snapshotEyebrow}>TODAY’S PULSE · {dateLabel}</Text>
+          <Text style={overviewUi.pulseValue}>{metrics.attendance}</Text>
+          <Text style={overviewUi.snapshotDescription}>Student attendance · {metrics.students}</Text>
+        </View>
+      </Pressable>
       <View style={[overviewUi.snapshotStats, width < 620 ? overviewUi.snapshotStatsStacked : null]}>
         <View style={[overviewUi.snapshotStat, width < 620 ? overviewUi.snapshotStatCompact : null]}>
           <Text testID="admin-today-class-count" style={overviewUi.snapshotStatValue}>{todaySchedule.length}</Text>
@@ -380,25 +391,26 @@ export function OverviewDashboard({ metrics, rows, requests, feeReports, showDia
         <ChevronRight size={16} color="#835712"/>
       </Pressable>;
     })() : null}
-    <View style={[styles.overviewMetricGrid, overviewUi.metricStrip, { gap: 0 }]}>
+    <View style={[styles.overviewMetricGrid, overviewUi.metricStrip]}>
       {metricCards.map(({ section, label, value, detail, Icon, iconColor, meter, accessibilityLabel }, index) => {
         const lastInRow = compactMetrics ? index % 2 === 1 : index === metricCards.length - 1;
         const lastMetricRow = compactMetrics && index >= 2;
         return <Pressable key={section} accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={() => onOpenSection(section)} style={({ pressed }) => [
           styles.overviewMetric,
           overviewUi.metricCell,
-          compactMetrics ? overviewUi.metricCellHalf : overviewUi.metricCellQuarter,
+          compactMetrics ? (index === metricCards.length - 1 ? overviewUi.metricCellFull : overviewUi.metricCellHalf) : overviewUi.metricCellQuarter,
           !lastInRow ? overviewUi.metricSeparatorRight : null,
           compactMetrics && !lastMetricRow ? overviewUi.metricSeparatorBottom : null,
-          pressed ? overviewUi.metricCellPressed : null,
+          pressed ? (adminTheme === 'dark' ? { opacity: 0.88 } : overviewUi.metricCellPressed) : null,
+          adminTheme === 'dark' ? { backgroundColor: DARK_PALETTE.surfaceSheet, borderColor: DARK_PALETTE.border, borderLeftColor: DARK_PALETTE.accent } : null,
         ]}>
           <View style={[styles.overviewMetricTop, overviewUi.metricTop]}>
-            <Text style={[styles.overviewMetricLabel, overviewUi.metricLabel]}>{label}</Text>
-            <View style={overviewUi.metricIcon}><Icon size={17} color={iconColor}/></View>
+            <Text style={[styles.overviewMetricLabel, overviewUi.metricLabel, adminTheme === 'dark' ? { color: DARK_PALETTE.text } : null]}>{label}</Text>
+            <View style={[overviewUi.metricIcon, adminTheme === 'dark' ? { backgroundColor: DARK_PALETTE.accentSurface } : null]}><Icon size={17} color={adminTheme === 'dark' ? DARK_PALETTE.accent : iconColor}/></View>
           </View>
-          <Text style={[styles.overviewMetricValue, overviewUi.metricValue]}>{value}</Text>
-          {meter !== undefined ? <View style={overviewUi.metricMeter}><View style={[overviewUi.metricMeterFill, { width: `${meter}%` }]}/></View> : null}
-          <Text style={[styles.overviewMetricDetail, overviewUi.metricDetail]}>{detail}</Text>
+          <Text style={[styles.overviewMetricValue, overviewUi.metricValue, adminTheme === 'dark' ? { color: DARK_PALETTE.text } : null]}>{value}</Text>
+          {meter !== undefined ? <View style={[overviewUi.metricMeter, adminTheme === 'dark' ? { backgroundColor: DARK_PALETTE.border } : null]}><View style={[overviewUi.metricMeterFill, { width: `${meter}%` }, adminTheme === 'dark' ? { backgroundColor: DARK_PALETTE.accent } : null]}/></View> : null}
+          <Text style={[styles.overviewMetricDetail, overviewUi.metricDetail, adminTheme === 'dark' ? { color: DARK_PALETTE.textSecondary } : null]}>{detail}</Text>
         </Pressable>;
       })}
     </View>

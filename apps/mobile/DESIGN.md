@@ -89,7 +89,7 @@ components:
 
 The Centre Course Index makes daily school operations feel orderly and legible. A deep ink-blue rail anchors the workspace, cool paper holds the records, and cobalt marks the course structure and active navigation. The visual language favors compact, ruled groups and clear hierarchy over decorative dashboard chrome.
 
-The same standard → batch → subject structure carries across the overview and detail sections. On wide screens, the course index and attention list sit side by side; on narrow screens, information stacks and the five-item primary navigation stays at the bottom. The preview banner is part of the interface's trust language: all displayed figures and actions are synthetic development examples, not live centre records. The desktop rail reserves its expanded width while opening so it never covers page content.
+The same standard → batch → subject structure carries across the overview and detail sections. The Overview adds a single deep-ink attendance spotlight, distinct tactile metric cards, semantic follow-up tiles, and readable progress marks; it uses the existing centre palette rather than introducing a new brand system. On wide screens, the course index and attention list sit side by side; on narrow screens, information stacks and the five-item primary navigation stays at the bottom. The preview banner is part of the interface's trust language: all displayed figures and actions are synthetic development examples, not live centre records. The desktop rail reserves its expanded width while opening so it never covers page content.
 
 **Key Characteristics:**
 - Ink-blue navigation with a cobalt active state
@@ -99,7 +99,7 @@ The same standard → batch → subject structure carries across the overview an
 
 ## Admin Overview
 
-Keep the Overview course-first and exception-led. Use one divided metric surface rather than competing tinted cards; place the Course Index beside the follow-up queue when the content column can support both, and stack the queue before the index on narrower screens. Keep the same-day timetable compact, with a useful empty state and a direct route to the full timetable. Avoid repeating the staff roster and grade-level diary breakdown already available in their dedicated workspaces.
+Lead with one attendance ring and the selected-scope present count; do not repeat attendance in the secondary KPI row. Pair it with directly labeled faculty, diary, and fee cards derived from the same sample fixtures. Use distinct cards that reflow cleanly, warm/cool action tiles that retain written state labels, and a softly elevated paper treatment for the course index, action queue, and agenda. Place the Course Index beside the follow-up queue when the content column can support both, and stack the queue before the index on narrower screens. Keep the same-day timetable compact, with a useful empty state and a direct route to the full timetable. Avoid repeating the staff roster and grade-level diary breakdown already available in their dedicated workspaces.
 
 ## Colors
 
