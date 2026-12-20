@@ -105,6 +105,10 @@ Lead with one attendance ring and the selected-scope present count; do not repea
 
 On narrow screens, keep the trust notice and paired scope filters legible, stack the information hierarchy, and retain the five-item bottom navigation without horizontal overflow. Dark mode uses a charcoal-indigo canvas, distinct raised surfaces, and soft lavender for interactive emphasis while preserving status labels and contrast. All figures and local actions remain explicitly synthetic and preview-only.
 
+## Faculty Workspace
+
+Use a quiet page heading, one persistent faculty search, and four readable tabs without mixed-unit count badges. Give each tab a clear page-specific heading and one primary summary surface; do not repeat a dark summary hero across every tab. Keep attendance aggregates explicitly labeled as monthly sample totals while weekly daily records are unavailable. Use at least 44px hit areas for filters, row actions, and dialog close controls; let forms and receipt dialogs scroll within the viewport on small screens. Profile, diary, salary, and add-faculty interactions remain fictional and local; never imply that an invite, payment, or external message was sent.
+
 ## Colors
 
 The palette pairs inky blue with cool, pale green-gray paper; cobalt identifies the course index, while muted amber, green, and rose distinguish operational states.

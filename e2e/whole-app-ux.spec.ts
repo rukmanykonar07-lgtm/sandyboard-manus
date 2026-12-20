@@ -517,6 +517,7 @@ test("admin faculty compensation, recipient search, and report filter dialogs ar
   expect(
     await salaryReceiptsPanel.evaluate((el) => el.getBoundingClientRect().bottom),
   ).toBeLessThanOrEqual(salaryPanelBottom + 1);
+  await page.setViewportSize({ width: 320, height: 800 });
   await expect(
     page.getByRole("button", { name: /Record salary for Mira Shah/ }),
   ).toBeVisible();
@@ -526,8 +527,23 @@ test("admin faculty compensation, recipient search, and report filter dialogs ar
   await expect(
     page.getByRole("dialog", { name: "Record salary payment for Mira Shah" }),
   ).toBeVisible();
-  await page.getByRole("textbox", { name: "Amount paid in rupees" }).fill("10000");
-  await page.getByRole("button", { name: "Record payment & issue receipt" }).click();
+  const partialSalaryDialog = page.getByRole("dialog", {
+    name: "Record salary payment for Mira Shah",
+  });
+  const partialSalaryBounds = await partialSalaryDialog.boundingBox();
+  const salaryCloseBounds = await page
+    .getByRole("button", { name: "Close salary payment" })
+    .boundingBox();
+  expect(partialSalaryBounds?.width).toBeLessThanOrEqual(320);
+  expect(salaryCloseBounds?.width).toBeGreaterThanOrEqual(44);
+  expect(salaryCloseBounds?.height).toBeGreaterThanOrEqual(44);
+  await partialSalaryDialog.getByRole("textbox", { name: "Amount paid in rupees" }).fill("0");
+  await partialSalaryDialog.getByRole("button", { name: "Record payment & issue receipt" }).click();
+  await expect(
+    partialSalaryDialog.getByText("Enter an amount from ₹1 to the remaining ₹32,000."),
+  ).toBeVisible();
+  await partialSalaryDialog.getByRole("textbox", { name: "Amount paid in rupees" }).fill("10000");
+  await partialSalaryDialog.getByRole("button", { name: "Record payment & issue receipt" }).click();
   await expect(page.getByText(/Demo salary receipt created for Mira Shah/)).toBeVisible();
   await expect(
     page.getByRole("button", { name: /Record salary for Mira Shah/ }),
@@ -544,15 +560,24 @@ test("admin faculty compensation, recipient search, and report filter dialogs ar
   await expect(
     page.getByRole("button", { name: /Salary recorded for Mira Shah/ }),
   ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Salary paid in full for Mira Shah" }),
+  ).toBeDisabled();
   await expect(page.getByText("Issued receipts", { exact: true })).toBeVisible();
   await expect(page.getByText(/₹10,000 paid of ₹32,000/)).toBeVisible();
   await expect(page.getByText(/₹22,000 paid of ₹32,000/)).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 800 });
   await page.getByRole("button", { name: "View salary receipt for Mira Shah" }).last().click();
   const receiptDialog = page.getByRole("dialog", { name: "Salary receipt" });
   await expect(receiptDialog).toBeVisible();
   await expect(receiptDialog.getByText("₹10,000", { exact: true })).toBeVisible();
   await expect(receiptDialog.getByText(/Payment method: UPI/)).toBeVisible();
+  expect((await receiptDialog.boundingBox())?.width).toBeLessThanOrEqual(320);
+  expect(
+    (await page.getByRole("button", { name: "Close salary receipt" }).boundingBox())?.width,
+  ).toBeGreaterThanOrEqual(44);
   await receiptDialog.getByRole("button", { name: "Close salary receipt" }).click();
+  await page.setViewportSize({ width: 1280, height: 800 });
 
   await page
     .getByRole("button", { name: "Announcements", exact: true })
@@ -605,6 +630,72 @@ test("admin faculty compensation, recipient search, and report filter dialogs ar
   await expect(page.getByText("₹22,000", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "View receipt" }).first().click();
   await expect(page.getByText("RECEIPT DETAILS", { exact: true })).toBeVisible();
+});
+
+test("Faculty tabs, Attendance, and Class diary remain clear and operable on desktop and mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open sample admin demo" }).click();
+  await page.getByRole("button", { name: "Faculty", exact: true }).click();
+
+  const tabs = page.getByTestId("faculty-tabs");
+  await expect(tabs.getByRole("tab")).toHaveCount(4);
+  expect(await tabs.getByRole("tab").allTextContents()).toEqual([
+    "Faculty overview",
+    "Attendance",
+    "Class diary",
+    "Salary",
+  ]);
+
+  await tabs.getByRole("tab", { name: "Attendance" }).click();
+  const attendance = page.getByTestId("faculty-attendance-panel");
+  await expect(attendance.getByText("MONTHLY SAMPLE TOTALS")).toBeVisible();
+  await attendance.getByRole("button", { name: "This week" }).click();
+  await expect(attendance.getByText(/Daily records for this week aren’t connected/)).toBeVisible();
+  await attendance.getByRole("button", { name: "View this month" }).click();
+  await attendance.getByRole("button", { name: "Most present" }).click();
+  await expect(attendance.getByText("Anaya Rao", { exact: true }).first()).toBeVisible();
+
+  await tabs.getByRole("tab", { name: "Class diary" }).click();
+  const diary = page.getByTestId("faculty-diary-panel");
+  await diary.getByRole("button", { name: "Awaiting · 1" }).click();
+  await expect(diary.getByText("Mira Shah", { exact: true })).toBeVisible();
+  await diary.getByRole("button", { name: "Check status" }).click();
+  await expect(diary.getByText(/has no published class diary/)).toBeVisible();
+  await diary.getByRole("button", { name: "Published · 2" }).click();
+  await diary.getByRole("button", { name: "View Anaya Rao published class diary" }).click();
+  const diaryDialog = page.getByRole("dialog", { name: "Anaya Rao published diaries" });
+  await expect(diaryDialog).toBeVisible();
+  await diaryDialog.getByRole("button", { name: "Close published diaries" }).click();
+  await diary.getByRole("button", { name: "Open full diary register" }).click();
+  await expect(page.getByText("Diary submissions", { exact: true }).last()).toBeVisible();
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await page.getByRole("button", { name: "Faculty", exact: true }).last().click();
+  const widths = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+  }));
+  expect(widths.document).toBeLessThanOrEqual(widths.viewport);
+  await page.getByRole("button", { name: "+ Add faculty member" }).click();
+  const addDialog = page.getByRole("dialog", { name: "Add faculty member" });
+  await expect(addDialog).toBeVisible();
+  const addDialogBounds = await addDialog.boundingBox();
+  const addDialogClose = await page.getByRole("button", { name: "Close add faculty" }).boundingBox();
+  expect(addDialogBounds?.width).toBeLessThanOrEqual(320);
+  expect(addDialogClose?.width).toBeGreaterThanOrEqual(44);
+  expect(addDialogClose?.height).toBeGreaterThanOrEqual(44);
+  await page.getByRole("button", { name: "Close add faculty" }).click();
+  const profileLink = page.getByRole("button", { name: "Open Mira Shah faculty profile" });
+  await profileLink.scrollIntoViewIfNeeded();
+  await profileLink.click();
+  const facultyProfile = page.getByRole("dialog", { name: "Mira Shah faculty profile" });
+  expect((await facultyProfile.boundingBox())?.width).toBeLessThanOrEqual(320);
+  expect(
+    (await page.getByRole("button", { name: "Close teacher profile" }).boundingBox())?.width,
+  ).toBeGreaterThanOrEqual(44);
+  await page.getByRole("button", { name: "Close teacher profile" }).click();
 });
 
 test("teacher daily update and check-in controls complete their local preview journeys", async ({
